@@ -5,15 +5,22 @@
   "type": "module",
   "main": "index.js",
   "directories": {
-    "test": "test "
+    "test": "test"
   },
   "scripts": {
-    "test": "mocha"
+    "test": "nyc mocha"
   },
+  "nyc": {
+  "all": true,
+  "reporter": ["text", "html"],
+  "exclude": ["test/**", "src/user-interaction.js"]
+},
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "chai": "^6.2.2"
+    "chai": "^6.2.2",
+    "mocha": "^11.7.5",
+    "nyc": "^17.1.0"
   },
   "dependencies": {
     "prompt-sync": "^4.2.0"
